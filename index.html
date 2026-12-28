@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laptop Repair Shop — Screen, Battery, SSD Aur Windows Repair</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#f3f5fb;color:#172033;line-height:1.6}
+header{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;box-shadow:0 2px 12px #0001;z-index:9}
+.logo{font-size:23px;font-weight:900;color:#173a8a}.logo span{color:#f39c12}nav a{margin-left:16px;color:#333;text-decoration:none;font-weight:700}
+.hero{background:linear-gradient(120deg,#0d1f4d,#173a8a 60%,#2f6fd6);color:#fff;padding:64px 5%;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15}.hero p{margin:16px 0;font-size:18px}.hero img{width:100%;height:320px;object-fit:cover;border-radius:18px}
+.btn{background:#f39c12;color:#fff;border:0;padding:13px 22px;border-radius:10px;font-weight:800;cursor:pointer;display:inline-block;text-decoration:none;margin:4px 4px 4px 0}
+.btn.blue{background:#173a8a}.btn.light{background:#fff;color:#173a8a}.btn.green{background:#12936a}
+section{padding:52px 5%}.wrap{max-width:1150px;margin:auto}h2{font-size:32px;color:#173a8a;text-align:center}h3{color:#173a8a}
+.sub{text-align:center;color:#5b6b82;margin:8px 0 28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #0001}.card img{width:100%;height:165px;object-fit:cover}.card div{padding:16px}.card p{color:#526078;font-size:14px}
+.price{font-size:20px;font-weight:900;color:#173a8a}.sample{display:inline-block;background:#c0392b;color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:800;vertical-align:middle}
+.box{background:#fff;border-radius:16px;padding:22px;box-shadow:0 5px 18px #0001}.warn{background:#fff3cd;border:1px solid #e6c85a;border-radius:12px;padding:14px;margin:16px 0}
+input,select,textarea{width:100%;padding:12px;border:1px solid #c8d0df;border-radius:9px;margin:6px 0 12px;font-family:inherit}
+label{font-weight:700;font-size:14px}.brands{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.brand{background:#fff;border:2px solid #dbe4f5;border-radius:12px;padding:14px 26px;font-weight:900;font-size:18px;color:#173a8a}
+#cartBar{background:#0d1f4d;color:#fff;padding:14px 5%;display:none;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+footer{background:#0d1f4d;color:#dbe7ff;text-align:center;padding:32px 5%}
+@media(max-width:760px){.hero{grid-template-columns:1fr}nav{display:none}.hero img{height:230px}}
+</style></head><body>
+<header><div class="logo">Laptop Repair <span>Shop</span> 🔧</div><nav><a href="#services">Services</a><a href="#accessories">Accessories</a><a href="#booking">Booking</a></nav></header>
+<div class="hero"><div><h1>Laptop Repair Shop — screen, battery, SSD aur Windows, sab repair ek jagah</h1><p>Tooti screen, slow laptop, battery khatam ya Windows masla — pehle check, phir qeemat confirm, phir repair. Data ki hifazat ke saath.</p><a class="btn light" href="#services">Services Dekhein</a><a class="btn" href="#booking">Repair Booking</a></div>
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=80" alt="Laptop repair" onerror="this.src='https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=80'"></div>
+<div id="cartBar"><span id="cartText"></span><button class="btn" onclick="checkoutSample()">Order Confirm Karein (Sample)</button></div>
+
+<section id="services"><div class="wrap"><h2>Repair Services <span class="sample">SAMPLE PRICES</span></h2><p class="sub">Qeematein sample hain — asal qeemat laptop ka model aur part dekh kar confirm hogi.</p><div class="grid" id="svcGrid"></div></div></section>
+
+<section style="background:#e9eefb"><div class="wrap"><h2>Kin Brands Ki Repair Hoti Hai?</h2><p class="sub">Aam tor par in sab brands ke laptop repair/upgrade hote hain.</p>
+<div class="brands"><div class="brand">HP</div><div class="brand">Dell</div><div class="brand">Lenovo</div><div class="brand">Apple MacBook</div><div class="brand">Asus</div><div class="brand">Acer</div><div class="brand">Toshiba</div><div class="brand">MSI</div></div>
+<div class="warn"><b>Data backup warning:</b> Repair se pehle apni zaroori files ka backup USB ya Google Drive par zaroor bana lein. Windows install ya hard disk kharab honay par data ja sakta hai — backup aap ki zimmedari hai, hum pehle bata kar hi kaam shuru karte hain.</div></div></section>
+<section id="accessories"><div class="wrap"><h2>Accessories Shop <span class="sample">SAMPLE PRICES</span></h2><p class="sub">Charger, mouse, bag aur mazeed — Add to Cart karein.</p><div class="grid" id="accGrid"></div></div></section>
+
+<section id="booking" style="background:#e9eefb"><div class="wrap"><h2>Repair Booking Form</h2><p class="sub">Masla likhein, hum check karke qeemat confirm karenge — ye sample form hai, data kahin send nahi hota. Password yahan na likhein.</p>
+<div class="box" style="max-width:640px;margin:auto"><label>Naam</label><input id="bName" placeholder="Aap ka naam">
+<label>Mobile Number</label><input id="bMob" placeholder="03XX-XXXXXXX">
+<label>Laptop Brand / Model</label><input id="bModel" placeholder="Misal: HP EliteBook 840">
+<label>Masla / Service</label><select id="bSvc"></select>
+<label>Tafseel</label><textarea id="bNote" rows="3" placeholder="Masla kab se hai, kya hota hai..."></textarea>
+<button class="btn blue" onclick="booking()">Booking Karein (Sample)</button>
+<button class="btn green" onclick="waSample()">WhatsApp Par Masla Bhejein</button>
+<p id="bMsg" style="color:#12936a;font-weight:700;margin-top:10px"></p></div></div></section>
+<footer><p><b>Laptop Repair Shop</b> — screen, battery, SSD aur Windows, sab repair ek jagah.</p><p>Sample website — prices SAMPLE hain, repair se pehle data backup zaroor karein.</p></footer>
+<script>
+const svc=[
+['Screen Replacement',12000,'photo-1496181133206-80ce9b88a853','Tooti ya line wali screen nayi lagana — model ke hisab se rate badalta hai.'],
+['Keyboard Replacement',4500,'photo-1587829741301-dc798b83add3','Kharab keys ya pani girne ke baad naya keyboard.'],
+['Battery Replacement',6500,'photo-1619489646924-b4fce76b1db5','Battery backup khatam? Nayi battery warranty ke saath (sample).'],
+['SSD Upgrade',9000,'photo-1597872200969-2b65d56bd16b','Slow laptop ko SSD se tez karein — Windows boot seconds mein.'],
+['RAM Upgrade',5500,'photo-1541029071515-84cc54f84dc5','Zyada RAM = zyada apps ek saath, hang kam.'],
+['Windows Install',2000,'photo-1624571409412-1f253e1ecc89','Windows + drivers + zaroori software install, data backup ki hidayat ke saath.'],
+['Data Recovery',8000,'photo-1558494949-ef010cbdcc31','Delete ya kharab disk se files wapis lane ki koshish — kamyabi disk ki halat par hai, guarantee nahi.'],
+['Motherboard Repair',10000,'photo-1518770660439-4636190af475','No power, charging masla, chip level repair pehle check ke baad.'],
+['Hinge / Body Repair',4000,'photo-1531297484001-80022131f5a1','Toota hinge ya body — screen kholna band karna mehfooz.'],
+['Fan Cleaning + Thermal Paste',2500,'photo-1587202372634-32705e3bf49c','Garam honay wala laptop — safai aur nayi thermal paste se thanda.']];
+function img(id){return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=80`}
+const FALL=img('photo-1496181133206-80ce9b88a853');
+document.getElementById('svcGrid').innerHTML=svc.map(s=>`<div class="card"><img src="${img(s[2])}" onerror="this.src='${FALL}'"><div><h3>${s[0]}</h3><div class="price">Rs ${s[1].toLocaleString()} se shuru <span class="sample">SAMPLE</span></div><p>${s[3]}</p></div></div>`).join('');
+const acc=[['Laptop Charger (65W)',3500,'photo-1583863788434-e58a36330cf0'],['Wireless Mouse',1800,'photo-1527864550417-7fd91fc51a46'],['Laptop Bag',2800,'photo-1553062407-98eeb64c6a62'],['USB Flash 64GB',2200,'photo-1618410320928-25228d811631'],['Cooling Pad',3200,'photo-1587202372775-e229f172b9d7'],['HDMI Cable',900,'photo-1588508065123-287b28e013da']];
+document.getElementById('accGrid').innerHTML=acc.map(a=>`<div class="card"><img src="${img(a[2])}" onerror="this.src='${FALL}'"><div><h3>${a[0]}</h3><div class="price">Rs ${a[1].toLocaleString()} <span class="sample">SAMPLE</span></div><button class="btn blue" style="margin-top:10px" onclick="addCart('${a[0]}',${a[1]})">Add to Cart</button></div></div>`).join('');
+const bSvc=document.getElementById('bSvc');svc.forEach(s=>bSvc.innerHTML+=`<option>${s[0]}</option>`);bSvc.innerHTML+='<option>Other / Pata Nahi</option>';
+let cart=[];
+function addCart(name,price){cart.push({name,price});const total=cart.reduce((a,p)=>a+p.price,0);const bar=document.getElementById('cartBar');bar.style.display='flex';document.getElementById('cartText').textContent=`🛒 Cart: ${cart.length} item(s) — Total Rs ${total.toLocaleString()} (SAMPLE)`;bar.scrollIntoView({behavior:'smooth'})}
+function checkoutSample(){alert('Ye SAMPLE website hai — asal order/payment yahan nahi hota. Shop par aakar ya booking form se rabta karein.')}
+function booking(){const n=document.getElementById('bName').value.trim();document.getElementById('bMsg').textContent=n?`Shukriya ${n}! Ye SAMPLE booking hai — asal shop call karke check ka time aur qeemat confirm karegi.`:'Pehle apna naam likhein.'}
+function waSample(){alert('Ye SAMPLE website hai — asal WhatsApp number yahan nahi diya gaya. Asal shop apna number yahan lagayegi.')}
+</script></body></html>
